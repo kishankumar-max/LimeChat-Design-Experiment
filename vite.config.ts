@@ -44,6 +44,12 @@ export default defineConfig(({ command }) => ({
   // Project pages are served from /<repo>/, not the domain root — only apply
   // that prefix for production builds so `vite`/`vite preview` stay at `/`.
   base: command === 'build' ? '/LimeChat-Design-Experiment/' : '/',
+  // Each copy of the prototype pins its own ports, so two can run side by side and
+  // the URL always says which one you are looking at. strictPort makes a clash fail
+  // loudly rather than silently shifting to the next free port.
+  // Product 5173/4173, experiment 5273/4273, next copy 5373/4373.
+  server: { port: 5273, strictPort: true },
+  preview: { port: 4273, strictPort: true },
   // Anchors first so it reads untransformed source and reports true line numbers.
   plugins: [anchorsPlugin(), react()],
   define: {
