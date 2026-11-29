@@ -43,7 +43,7 @@ const stamp = buildStamp(
 export default defineConfig(({ command }) => ({
   // Project pages are served from /<repo>/, not the domain root — only apply
   // that prefix for production builds so `vite`/`vite preview` stay at `/`.
-  base: command === 'build' ? '/LimeChat-Design-Product/' : '/',
+  base: command === 'build' ? '/LimeChat-Design-Experiment/' : '/',
   // Anchors first so it reads untransformed source and reports true line numbers.
   plugins: [anchorsPlugin(), react()],
   define: {
